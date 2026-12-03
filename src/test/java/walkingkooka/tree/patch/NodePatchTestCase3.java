@@ -20,7 +20,6 @@ package walkingkooka.tree.patch;
 import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
-import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.tree.json.JsonNode;
@@ -40,6 +39,10 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
     NodePatchTestCase3() {
         super();
     }
+
+    private final static NodePointer<JsonNode, JsonPropertyName> PATH = NodePointer.any(JsonNode.class);
+
+    private final static JsonNode VALUE = JsonNode.nullNode();
 
     @Test
     public final void testApplyNullFails() {
@@ -68,7 +71,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             NullPointerException.class,
             () -> this.createPatch()
                 .add(
-                    this.path(),
+                    PATH,
                     null
                 )
         );
@@ -81,7 +84,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             () -> this.createPatch()
                 .copy(
                     null,
-                    this.path()
+                    PATH
                 )
         );
     }
@@ -92,7 +95,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             NullPointerException.class,
             () -> this.createPatch()
                 .copy(
-                    this.path(),
+                    PATH,
                     null
                 )
         );
@@ -100,7 +103,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
 
     @Test
     public final void testCopyFromSameAsPathFails() {
-        final NodePointer<JsonNode, JsonPropertyName> path = this.path();
+        final NodePointer<JsonNode, JsonPropertyName> path = PATH;
 
         assertThrows(
             IllegalArgumentException.class,
@@ -119,7 +122,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             () -> this.createPatch()
                 .move(
                     null,
-                    this.path()
+                    PATH
                 )
         );
     }
@@ -130,7 +133,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             NullPointerException.class,
             () -> this.createPatch()
                 .move(
-                    this.path(),
+                    PATH,
                     null
                 )
         );
@@ -138,7 +141,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
 
     @Test
     public final void testMoveFromSameAsPathFails() {
-        final NodePointer<JsonNode, JsonPropertyName> path = this.path();
+        final NodePointer<JsonNode, JsonPropertyName> path = PATH;
 
         assertThrows(
             IllegalArgumentException.class,
@@ -157,7 +160,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             () -> this.createPatch()
                 .replace(
                     null,
-                    this.value()
+                    VALUE
                 )
         );
     }
@@ -168,7 +171,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             NullPointerException.class,
             () -> this.createPatch()
                 .replace(
-                    this.path(),
+                    PATH,
                     null
                 )
         );
@@ -181,28 +184,6 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             () -> this.createPatch()
                 .remove(null)
         );
-    }
-
-    // HasJsonNode......................................................................................................
-
-    @Test
-    public final void testFromJsonBooleanNodeFails() {
-        this.unmarshallFails(JsonNode.booleanNode(true));
-    }
-
-    @Test
-    public final void testFromJsonNumberNodeFails() {
-        this.unmarshallFails(JsonNode.number(123));
-    }
-
-    @Test
-    public final void testFromJsonObjectNodeFails() {
-        this.unmarshallFails(JsonNode.object());
-    }
-
-    @Test
-    public final void testFromJsonStringNodeFails() {
-        this.unmarshallFails(JsonNode.string("string123"));
     }
 
     final void toJsonPatchAndCheck(final NodePatch<JsonNode, JsonPropertyName> patch,
@@ -218,29 +199,53 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
             () -> patch + " toJsonPatch");
     }
 
-    // NodePatchTestCase3...............................................................................................
-
+  
     abstract P createPatch();
 
     @Override
     public final P createObject() {
         return this.createPatch();
     }
+    
+    // HasJsonNode......................................................................................................
 
-    private NodePointer<JsonNode, JsonPropertyName> path() {
-        return NodePointer.any(JsonNode.class);
+    @Test
+    public final void testUnmarshallBooleanNodeFails() {
+        this.unmarshallFails(
+            JsonNode.booleanNode(true)
+        );
     }
 
-    private JsonNode value() {
-        return JsonNode.nullNode();
+    @Test
+    public final void testUnmarshallNumberNodeFails() {
+        this.unmarshallFails(
+            JsonNode.number(123)
+        );
     }
 
-    // HasJsonNodeTesting...............................................................................................
+    @Test
+    public final void testUnmarshallObjectNodeFails() {
+        this.unmarshallFails(
+            JsonNode.object()
+        );
+    }
 
+    @Test
+    public final void testUnmarshallStringNodeFails() {
+        this.unmarshallFails(
+            JsonNode.string("string123")
+        );
+    }
+    
     @Override
     public final P unmarshall(final JsonNode from,
                               final JsonNodeUnmarshallContext context) {
-        return Cast.to(NodePatch.unmarshall(from, context));
+        return Cast.to(
+            NodePatch.unmarshall(
+                from,
+                context
+            )
+        );
     }
 
     @Override
@@ -248,7 +253,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
         return this.createPatch();
     }
 
-    // TypeNameTesting..................................................................................................
+    // class............................................................................................................
 
     @Override
     public final String typeNamePrefix() {
