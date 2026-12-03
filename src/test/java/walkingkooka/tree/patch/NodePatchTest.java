@@ -23,6 +23,7 @@ import walkingkooka.currency.CurrencyCode;
 import walkingkooka.currency.CurrencyCodeLanguageTagContext;
 import walkingkooka.locale.LocaleLanguageTag;
 import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.tree.expression.ExpressionNumberKind;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
@@ -35,7 +36,7 @@ import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, JsonPropertyName>> {
+public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, JsonPropertyName>> implements PublicClassTesting<NodePatch<JsonNode, JsonPropertyName>> {
 
     private final static ExpressionNumberKind KIND = ExpressionNumberKind.DEFAULT;
 
@@ -306,15 +307,10 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
         return JsonNode.string(string);
     }
 
-    // ClassTesting2....................................................................................................
+    // Class...........................................................................................................
 
     @Override
     public Class<NodePatch<JsonNode, JsonPropertyName>> type() {
         return Cast.to(NodePatch.class);
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }
