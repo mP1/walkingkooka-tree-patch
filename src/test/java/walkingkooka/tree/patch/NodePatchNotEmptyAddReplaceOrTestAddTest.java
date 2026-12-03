@@ -27,25 +27,43 @@ public final class NodePatchNotEmptyAddReplaceOrTestAddTest extends NodePatchNot
 
     @Test
     public void testPathUnknownFails() {
-        this.applyFails(this.createPatch("/1/1/1", this.value1()),
-            JsonNode.object());
+        this.applyFails(
+            this.createPatch(
+                "/1/1/1",
+                this.value1()
+            ),
+            JsonNode.object()
+        );
     }
 
     @Test
     public void testAddChild() {
         final JsonNode object = JsonNode.object()
-            .set(this.property1(), this.value1());
+            .set(
+                this.property1(),
+                this.value1()
+            );
 
-        this.applyAndCheck(this.createPatch(),
+        this.applyAndCheck(
+            this.createPatch(),
             object,
-            object);
+            object
+        );
     }
 
     @Test
     public void testAddTwoChildren() {
-        this.applyAndCheck(this.createPatch().append0(this.createPatch(this.property2(), this.value2())),
+        this.applyAndCheck(
+            this.createPatch()
+                .append0(
+                    this.createPatch(
+                        this.property2(),
+                        this.value2()
+                    )
+                ),
             "{}",
-            "{\"a1\":\"value1\", \"b2\": \"value2\"}");
+            "{\"a1\":\"value1\", \"b2\": \"value2\"}"
+        );
     }
 
     @Test
@@ -57,16 +75,31 @@ public final class NodePatchNotEmptyAddReplaceOrTestAddTest extends NodePatchNot
 
     @Test
     public void testAddGreatGrandChild() {
-        this.applyAndCheck(this.createPatch("/a1/b2/c3", this.value3()),
+        this.applyAndCheck(
+            this.createPatch(
+                "/a1/b2/c3",
+                this.value3()
+            ),
             "{\"a1\": {\"b2\":{}}}",
-            "{\"a1\": {\"b2\": {\"c3\": \"value3\"}}}");
+            "{\"a1\": {\"b2\": {\"c3\": \"value3\"}}}"
+        );
     }
 
     @Test
     public void testAddMultiStep() {
-        this.applyAndCheck(this.createPatch("/a1", JsonNode.object()).append0(this.createPatch("/a1/b2", this.value2())),
+        this.applyAndCheck(
+            this.createPatch(
+                "/a1",
+                JsonNode.object()
+            ).append0(
+                this.createPatch(
+                    "/a1/b2",
+                    this.value2()
+                )
+            ),
             "{}",
-            "{\"a1\": {\"b2\": \"value2\"}}");
+            "{\"a1\": {\"b2\": \"value2\"}}"
+        );
     }
 
     @Test
@@ -75,16 +108,31 @@ public final class NodePatchNotEmptyAddReplaceOrTestAddTest extends NodePatchNot
     }
 
     @Override
-    NodePatchNotEmptyAddReplaceOrTestAdd<JsonNode, JsonPropertyName> createPatch(final NodePointer<JsonNode, JsonPropertyName> path, JsonNode value) {
-        return NodePatchNotEmptyAddReplaceOrTestAdd.with(path, value);
+    NodePatchNotEmptyAddReplaceOrTestAdd<JsonNode, JsonPropertyName> createPatch(final NodePointer<JsonNode, JsonPropertyName> path,
+                                                                                 final JsonNode value) {
+        return NodePatchNotEmptyAddReplaceOrTestAdd.with(
+            path,
+            value
+        );
     }
 
-    private NodePatchNotEmptyAddReplaceOrTestAdd<JsonNode, JsonPropertyName> createPatch(final JsonPropertyName property, final JsonNode value) {
-        return NodePatchNotEmptyAddReplaceOrTestAdd.with(NodePointer.named(property, JsonNode.class), value);
+    private NodePatchNotEmptyAddReplaceOrTestAdd<JsonNode, JsonPropertyName> createPatch(final JsonPropertyName property,
+                                                                                         final JsonNode value) {
+        return NodePatchNotEmptyAddReplaceOrTestAdd.with(
+            NodePointer.named(
+                property,
+                JsonNode.class
+            ),
+            value
+        );
     }
 
-    private NodePatchNotEmptyAddReplaceOrTestAdd<JsonNode, JsonPropertyName> createPatch(final String path, final JsonNode value) {
-        return NodePatchNotEmptyAddReplaceOrTestAdd.with(this.pointer(path), value);
+    private NodePatchNotEmptyAddReplaceOrTestAdd<JsonNode, JsonPropertyName> createPatch(final String path,
+                                                                                         final JsonNode value) {
+        return NodePatchNotEmptyAddReplaceOrTestAdd.with(
+            this.pointer(path),
+            value
+        );
     }
 
     @Override
@@ -92,17 +140,15 @@ public final class NodePatchNotEmptyAddReplaceOrTestAddTest extends NodePatchNot
         return "add";
     }
 
-    // ClassTesting2............................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<NodePatchNotEmptyAddReplaceOrTestAdd<JsonNode, JsonPropertyName>> type() {
         return Cast.to(NodePatchNotEmptyAddReplaceOrTestAdd.class);
     }
 
-    // TypeNameTesting..................................................................................................
-
     @Override
-    public final String typeNameSuffix() {
+    public String typeNameSuffix() {
         return "Add";
     }
 }
