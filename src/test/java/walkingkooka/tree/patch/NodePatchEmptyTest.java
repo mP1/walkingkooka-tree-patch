@@ -29,13 +29,19 @@ public final class NodePatchEmptyTest extends NodePatchTestCase3<NodePatchEmpty<
 
     @Test
     public void testWithNullTypeFails() {
-        assertThrows(NullPointerException.class, () -> NodePatchEmpty.get(null));
+        assertThrows(
+            NullPointerException.class,
+            () -> NodePatchEmpty.get(null)
+        );
     }
 
     @Test
     public void testWith() {
         final NodePatchEmpty<JsonNode, JsonPropertyName> patch = NodePatchEmpty.get(JsonNode.class);
-        assertNotNull(patch);
+        this.checkNotEquals(
+            null,
+            patch
+        );
     }
 
     @Test
@@ -43,33 +49,44 @@ public final class NodePatchEmptyTest extends NodePatchTestCase3<NodePatchEmpty<
         final JsonNode node = JsonNode.object()
             .set(this.property1(), JsonNode.object()
                 .set(this.property2(), this.value2()));
-        this.applyAndCheck(this.createPatch(), node, node);
+        this.applyAndCheck(
+            this.createPatch(),
+            node,
+            node
+        );
     }
 
     @Test
-    public void testJsonNodeUnmarshall() {
-        this.unmarshallAndCheck(JsonNode.array(),
-            NodePatchEmpty.get(JsonNode.class));
+    public void testUnmarshall() {
+        this.unmarshallAndCheck(
+            JsonNode.array(),
+            NodePatchEmpty.get(JsonNode.class)
+        );
     }
 
     @Test
-    public void testJsonNodeMarshall() {
-        this.marshallAndCheck(NodePatchEmpty.get(JsonNode.class),
-            JsonNode.array());
+    public void testMarshall() {
+        this.marshallAndCheck(
+            NodePatchEmpty.get(JsonNode.class),
+            JsonNode.array()
+        );
     }
 
     @Test
     public void testToJsonPatch() {
-        this.toJsonPatchAndCheck(NodePatchEmpty.get(JsonNode.class),
-            JsonNode.array());
+        this.toJsonPatchAndCheck(
+            NodePatchEmpty.get(JsonNode.class),
+            JsonNode.array()
+        );
     }
 
     @Test
     public void testToString() {
-        this.toStringAndCheck(NodePatchEmpty.get(JsonNode.class), "");
+        this.toStringAndCheck(
+            NodePatchEmpty.get(JsonNode.class),
+            ""
+        );
     }
-
-    // HasJsonNode..................................................................................
 
     @Test
     public void testFromEmptyJsonObject() {
@@ -77,21 +94,19 @@ public final class NodePatchEmptyTest extends NodePatchTestCase3<NodePatchEmpty<
             NodePatch.empty(JsonNode.class));
     }
 
-    // NodePatchTestCase3..................................................................................
+    // NodePatchTestCase3...............................................................................................
 
     @Override
     NodePatchEmpty<JsonNode, JsonPropertyName> createPatch() {
         return NodePatchEmpty.get(JsonNode.class);
     }
 
-    // ClassTesting2............................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<NodePatchEmpty<JsonNode, JsonPropertyName>> type() {
         return Cast.to(NodePatchEmpty.class);
     }
-
-    // TypeNameTesting..................................................................................................
 
     @Override
     public final String typeNameSuffix() {
