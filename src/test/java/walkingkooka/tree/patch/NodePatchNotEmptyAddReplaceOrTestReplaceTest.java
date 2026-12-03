@@ -27,71 +27,106 @@ public final class NodePatchNotEmptyAddReplaceOrTestReplaceTest extends NodePatc
 
     @Test
     public void testPathUnknownFails() {
-        this.applyFails(this.createPatch("/1/1/1", this.value1()),
-            JsonNode.object());
+        this.applyFails(
+            this.createPatch(
+                "/1/1/1",
+                this.value1()
+            ),
+            JsonNode.object()
+        );
     }
 
     @Test
     public void testReplacePathMissingFails() {
-        this.applyFails(this.createPatch(),
-            "{\"b2\": \"value2\"}");
+        this.applyFails(
+            this.createPatch(),
+            "{\"b2\": \"value2\"}"
+        );
     }
 
     @Test
     public void testReplaceChild() {
-        this.applyAndCheck(this.createPatch(),
+        this.applyAndCheck(
+            this.createPatch(),
             "{\"a1\": \"old-a1\"}",
-            "{\"a1\": \"value1\"}");
+            "{\"a1\": \"value1\"}"
+        );
     }
 
     @Test
     public void testReplaceChild2() {
-        this.applyAndCheck(this.createPatch(),
+        this.applyAndCheck(
+            this.createPatch(),
             "{\"a1\": \"old-a1\", \"b2\": \"value2\"}",
-            "{\"a1\": \"value1\", \"b2\": \"value2\"}");
+            "{\"a1\": \"value1\", \"b2\": \"value2\"}"
+        );
     }
 
     @Test
     public void testReplaceChildTwice() {
-        this.applyAndCheck(this.createPatch().append0(this.createPatch(this.property2(), this.value2())),
+        this.applyAndCheck(
+            this.createPatch()
+                .append0(
+                    this.createPatch(
+                        this.property2(),
+                        this.value2()
+                    )
+                ),
             "{\"a1\": \"old-a1\", \"b2\": \"old-b2\"}",
-            "{\"a1\":\"value1\", \"b2\": \"value2\"}");
+            "{\"a1\":\"value1\", \"b2\": \"value2\"}"
+        );
     }
 
     @Test
     public void testReplaceGrandChild() {
-        this.applyAndCheck(this.createPatch("/a1/b2"),
+        this.applyAndCheck(
+            this.createPatch("/a1/b2"),
             "{\"a1\": {\"b2\": \"old-b2\"}}",
-            "{\"a1\": {\"b2\": {\"c3\": \"value3\"}}}");
+            "{\"a1\": {\"b2\": {\"c3\": \"value3\"}}}"
+        );
     }
-//
-//    @Test
-//    public void testReplaceMultiStep() {
-//        this.applyAndCheck(this.createPatch("/a1/b2", "{\"c3\": \"old-c3\"}").append(this.createPatch("/a1/b2/c3", this.value3())),
-//                "{\"a1\": {\"b2\": \"old-b2\"}}",
-//                "{\"a1\": {\"b2\": {\"c3\": \"value3\"}}}");
-//    }
 
     @Test
     public void testToString() {
-        this.toStringAndCheck(this.createPatch(), "replace path=\"/a1\" value=\"value1\"");
+        this.toStringAndCheck(
+            this.createPatch(),
+            "replace path=\"/a1\" value=\"value1\""
+        );
     }
 
     @Override
-    NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final NodePointer<JsonNode, JsonPropertyName> path, JsonNode value) {
-        return NodePatchNotEmptyAddReplaceOrTestReplace.with(path, value);
+    NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final NodePointer<JsonNode, JsonPropertyName> path,
+                                                                                     final JsonNode value) {
+        return NodePatchNotEmptyAddReplaceOrTestReplace.with(
+            path,
+            value
+        );
     }
 
-    private NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final JsonPropertyName property, final JsonNode value) {
-        return NodePatchNotEmptyAddReplaceOrTestReplace.with(NodePointer.named(property, JsonNode.class), value);
+    private NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final JsonPropertyName property,
+                                                                                             final JsonNode value) {
+        return NodePatchNotEmptyAddReplaceOrTestReplace.with(
+            NodePointer.named(
+                property,
+                JsonNode.class
+            ),
+            value
+        );
     }
 
     private NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final String path) {
-        return this.createPatch(path, JsonNode.parse("{\"c3\": \"value3\"}"));
+        return this.createPatch(
+            path,
+            JsonNode.parse("{\"c3\": \"value3\"}")
+        );
     }
 
-    private NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final String path, final JsonNode value) {
-        return NodePatchNotEmptyAddReplaceOrTestReplace.with(this.pointer(path), value);
+    private NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final String path,
+                                                                                             final JsonNode value) {
+        return NodePatchNotEmptyAddReplaceOrTestReplace.with(
+            this.pointer(path),
+            value
+        );
     }
 
     @Override
