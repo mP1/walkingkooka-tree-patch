@@ -30,22 +30,32 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
 
     @Test
     public final void testEqualsDifferentValue() {
-        this.checkNotEquals(this.createPatch(this.path1(), JsonNode.string("different")));
+        this.checkNotEquals(
+            this.createPatch(
+                this.path1(),
+                JsonNode.string("different")
+            )
+        );
     }
 
     @Test
     public final void testJsonNodeUnmarshallFromPropertyFails() {
-        this.unmarshallFails2("[{\"op\": \"$OP\", \"from\": \"/A1\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]");
+        this.unmarshallFails2(
+            "[{\"op\": \"$OP\", \"from\": \"/A1\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]"
+        );
     }
 
     @Test
     public final void testJsonNodeUnmarshallPathNameTypeMissingFails() {
-        this.unmarshallFails2("[{\"op\": \"$OP\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]");
+        this.unmarshallFails2(
+            "[{\"op\": \"$OP\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]"
+        );
     }
 
     @Test
     public final void testJsonNodeUnmarshallPathMissingFails() {
-        this.unmarshallFails2("[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"value-type\": \"json\", \"value\": \"value1\"}]");
+        this.unmarshallFails2(
+            "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"value-type\": \"json\", \"value\": \"value1\"}]");
     }
 
     @Test
@@ -114,45 +124,72 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     @Test
     public final void testJsonNodeMarshall() {
         this.marshallAndCheck2(this.createPatch(),
-            "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]");
+            "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]"
+        );
     }
 
     @Test
     public final void testJsonNodeMarshall2() {
-        this.marshallAndCheck2(this.createPatch(this.path2(), this.value2()),
-            "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/b2\", \"value-type\": \"json\", \"value\": \"value2\"}]");
+        this.marshallAndCheck2(
+            this.createPatch(
+                this.path2(),
+                this.value2()
+            ),
+            "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/b2\", \"value-type\": \"json\", \"value\": \"value2\"}]"
+        );
     }
 
     @Test
     public final void testJsonNodeMarshallRoundtrip() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(this.createPatch()
-            .add(this.path2(), this.value2()));
+        this.marshallWithTypeRoundTripTwiceAndCheck(
+            this.createPatch()
+                .add(
+                    this.path2(),
+                    this.value2()
+                )
+        );
     }
 
     @Test
     public final void testJsonNodeMarshallRoundtrip2() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(this.createPatch()
-            .add(this.path2(), this.value2())
-            .add(this.path3(), this.value3()));
+        this.marshallWithTypeRoundTripTwiceAndCheck(
+            this.createPatch()
+                .add(
+                    this.path2(),
+                    this.value2()
+                ).add(
+                    this.path3(),
+                    this.value3()
+                )
+        );
     }
 
     // fromJsonPatch/toJsonPatch..........................................................................................
 
     @Test
     public final void testFromJsonPatch() {
-        this.fromJsonPatchAndCheck2("[{\"op\": \"$OP\", \"path\": \"/a1\", \"value\": \"value1\"}]",
-            this.createPatch());
+        this.fromJsonPatchAndCheck2(
+            "[{\"op\": \"$OP\", \"path\": \"/a1\", \"value\": \"value1\"}]",
+            this.createPatch()
+        );
     }
 
     @Test
     public final void testToJsonPatch() {
-        this.toJsonPatchAndCheck2(this.createPatch(),
-            "[{\"op\": \"$OP\", \"path\": \"/a1\", \"value\": \"value1\"}]");
+        this.toJsonPatchAndCheck2(
+            this.createPatch(),
+            "[{\"op\": \"$OP\", \"path\": \"/a1\", \"value\": \"value1\"}]"
+        );
     }
 
-    @Override final P createPatch(final NodePointer<JsonNode, JsonPropertyName> path) {
-        return this.createPatch(path, this.value1());
+    @Override //
+    final P createPatch(final NodePointer<JsonNode, JsonPropertyName> path) {
+        return this.createPatch(
+            path,
+            this.value1()
+        );
     }
 
-    abstract P createPatch(final NodePointer<JsonNode, JsonPropertyName> path, final JsonNode value);
+    abstract P createPatch(final NodePointer<JsonNode, JsonPropertyName> path,
+                           final JsonNode value);
 }
