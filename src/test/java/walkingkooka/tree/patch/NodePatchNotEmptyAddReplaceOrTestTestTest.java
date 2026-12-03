@@ -28,20 +28,34 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
 
     @Test
     public void testPathUnknownFails() {
-        this.applyFails(this.createPatch(),
-            JsonNode.object());
+        this.applyFails(
+            this.createPatch(),
+            JsonNode.object()
+        );
     }
 
     @Test
     public void testPathUnknownFails2() {
-        this.applyFails(this.createPatch(),
-            JsonNode.object().set(JsonPropertyName.with("A"), this.value1()));
+        this.applyFails(
+            this.createPatch(),
+            JsonNode.object()
+                .set(
+                    JsonPropertyName.with("A"),
+                    this.value1()
+                )
+        );
     }
 
     @Test
     public void testIncorrectValueFails() {
-        this.applyFails(this.createPatch(),
-            JsonNode.object().set(this.property1(), JsonNode.string("wrong-different-value")));
+        this.applyFails(
+            this.createPatch(),
+            JsonNode.object()
+                .set(
+                    this.property1(),
+                    JsonNode.string("wrong-different-value")
+                )
+        );
     }
 
     @Test
@@ -49,9 +63,11 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
         final JsonNode object = JsonNode.object()
             .set(this.property1(), this.value1());
 
-        this.applyAndCheck(this.createPatch(),
+        this.applyAndCheck(
+            this.createPatch(),
             object,
-            object);
+            object
+        );
     }
 
     @Test
@@ -75,24 +91,43 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
             .appendChild(JsonNode.string("value-b2"))
             .appendChild(JsonNode.string("value-c3"));
 
-        this.applyAndCheck(NodePatchNotEmptyAddReplaceOrTestTest.with(NodePointer.indexed(index, JsonNode.class), array.get(index)),
+        this.applyAndCheck(
+            NodePatchNotEmptyAddReplaceOrTestTest.with(
+                NodePointer.indexed(
+                    index,
+                    JsonNode.class
+                ),
+                array.get(index)
+            ),
             array,
-            array);
+            array
+        );
     }
 
     @Test
     public void testPathAppendFails() {
-        this.applyFails(NodePatchNotEmptyAddReplaceOrTestTest.with(NodePointer.parse("/-", JsonPropertyName::with, JsonNode.class), this.value1()),
-            JsonNode.object());
+        this.applyFails(NodePatchNotEmptyAddReplaceOrTestTest.with(
+                NodePointer.parse("/-",
+                    JsonPropertyName::with,
+                    JsonNode.class
+                ),
+                this.value1()
+            ),
+            JsonNode.object()
+        );
     }
 
     @Test
     public void testToString() {
-        this.toStringAndCheck(this.createPatch(), "test path=\"/a1\" value=\"value1\"");
+        this.toStringAndCheck(
+            this.createPatch(),
+            "test path=\"/a1\" value=\"value1\""
+        );
     }
 
     @Override
-    NodePatchNotEmptyAddReplaceOrTestTest<JsonNode, JsonPropertyName> createPatch(final NodePointer<JsonNode, JsonPropertyName> path, final JsonNode value) {
+    NodePatchNotEmptyAddReplaceOrTestTest<JsonNode, JsonPropertyName> createPatch(final NodePointer<JsonNode, JsonPropertyName> path,
+                                                                                  final JsonNode value) {
         return NodePatchNotEmptyAddReplaceOrTestTest.with(path, value);
     }
 
@@ -101,14 +136,12 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
         return "test";
     }
 
-    // ClassTesting2............................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<NodePatchNotEmptyAddReplaceOrTestTest<JsonNode, JsonPropertyName>> type() {
         return Cast.to(NodePatchNotEmptyAddReplaceOrTestTest.class);
     }
-
-    // TypeNameTesting.................................................................................................
 
     @Override
     public final String typeNameSuffix() {
