@@ -41,34 +41,9 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
     }
 
     @Test
-    public final void testEqualsEmpty() {
-        this.checkNotEquals(NodePatch.empty(JsonNode.class));
-    }
-
-    @Test
-    public final void testEqualsDifferentPath() {
-        this.checkNotEquals(this.createPatch(this.path3()));
-    }
-
-    @Test
-    public final void testEqualsWithNext() {
-        final NodePointer<JsonNode, JsonPropertyName> path2 = this.path3();
-        final JsonNode value2 = this.value2();
-
-        this.checkEquals(this.createPatch().add(path2, value2),
-            this.createPatch().add(path2, value2));
-    }
-
-    @Test
-    public final void testEqualsWithDifferentNext() {
-        final NodePointer<JsonNode, JsonPropertyName> path2 = this.path3();
-        this.checkNotEquals(this.createPatch().add(path2, this.value2()),
-            this.createPatch().add(path2, this.value3()));
-    }
-
-    @Test
     public final void testFromJsonUnknownPropertyFails() {
-        this.unmarshallFails2("[{\n" +
+        this.unmarshallFails2(
+            "[{\n" +
             "  \"op\": \"$OP\",\n" +
             "  \"unexpected-property\": \"fromJson must fail!\"\n" +
             "}]");
@@ -79,7 +54,8 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
         this.toJsonPatchRoundtripAndCheck(this.createPatch());
     }
 
-    @Override final P createPatch() {
+    @Override //
+    final P createPatch() {
         return this.createPatch(this.path1());
     }
 
@@ -87,17 +63,33 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
 
     final void unmarshallAndCheck2(final String json,
                                    final NodePatch<JsonNode, JsonPropertyName> patch) {
-        this.unmarshallAndCheck(json.replace("$OP", this.operation()),
-            patch);
+        this.unmarshallAndCheck(
+            json.replace(
+                "$OP",
+                this.operation()
+            ),
+            patch
+        );
     }
 
     final void unmarshallFails2(final String json) {
-        this.unmarshallFails(json.replace("$OP", this.operation()));
+        this.unmarshallFails(
+            json.replace(
+                "$OP",
+                this.operation()
+            )
+        );
     }
 
     final void marshallAndCheck2(final NodePatch<JsonNode, JsonPropertyName> patch,
                                  final String json) {
-        this.marshallAndCheck(patch, json.replace("$OP", this.operation()));
+        this.marshallAndCheck(
+            patch,
+            json.replace(
+                "$OP",
+                this.operation()
+            )
+        );
     }
 
     final void fromJsonPatchAndCheck2(final String json,
@@ -108,22 +100,26 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
 
     final void fromJsonPatchAndCheck(final String from,
                                      final NodePatch<JsonNode, JsonPropertyName> value) {
-        this.fromJsonPatchAndCheck(JsonNode.parse(from), value);
+        this.fromJsonPatchAndCheck(
+            JsonNode.parse(from),
+            value
+        );
     }
 
     final void fromJsonPatchAndCheck(final JsonNode from,
                                      final NodePatch<JsonNode, JsonPropertyName> value) {
-        this.checkEquals(value,
+        this.checkEquals(
+            value,
             this.fromJsonPatch(from),
-            () -> "fromJsonPatch failed " + from);
-    }
-
-    final void fromJsonPatchFails(final String from) {
-        this.fromJsonPatchFails(JsonNode.parse(from));
+            () -> "fromJsonPatch failed " + from
+        );
     }
 
     final void fromJsonPatchFails(final JsonNode from) {
-        assertThrows(IllegalArgumentException.class, () -> this.fromJsonPatch(from));
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> this.fromJsonPatch(from)
+        );
     }
 
     final NodePatch<JsonNode, JsonPropertyName> fromJsonPatch(final JsonNode node) {
@@ -157,14 +153,75 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
 
     final void toJsonPatchAndCheck2(final NodePatch<JsonNode, JsonPropertyName> patch,
                                     final String json) {
-        this.toJsonPatchAndCheck(patch,
-            json.replace("$OP", this.operation()));
+        this.toJsonPatchAndCheck(
+            patch,
+            json.replace(
+                "$OP",
+                this.operation()
+            )
+        );
     }
 
     final void toJsonPatchRoundtripAndCheck(final NodePatch<JsonNode, JsonPropertyName> patch) {
         final JsonNode json = patch.toJsonPatch();
-        this.fromJsonPatchAndCheck(json, patch);
+        this.fromJsonPatchAndCheck(
+            json,
+            patch
+        );
     }
 
     abstract String operation();
+
+    // hashCode & equals................................................................................................
+
+    @Test
+    public final void testEqualsEmpty() {
+        this.checkNotEquals(
+            NodePatch.empty(JsonNode.class)
+        );
+    }
+
+    @Test
+    public final void testEqualsDifferentPath() {
+        this.checkNotEquals(
+            this.createPatch(this.path3())
+        );
+    }
+
+    @Test
+    public final void testEqualsWithNext() {
+        final NodePointer<JsonNode, JsonPropertyName> path3 = this.path3();
+        final JsonNode value2 = this.value2();
+
+        this.checkEquals(
+            this.createPatch()
+                .add(
+                    path3,
+                    value2
+                ),
+            this.createPatch()
+                .add(
+                    path3,
+                    value2
+                )
+        );
+    }
+
+    @Test
+    public final void testEqualsWithDifferentNext() {
+        final NodePointer<JsonNode, JsonPropertyName> path3 = this.path3();
+
+        this.checkNotEquals(
+            this.createPatch()
+                .add(
+                    path3,
+                    this.value2()
+                ),
+            this.createPatch()
+                .add(
+                    path3,
+                    this.value3()
+                )
+        );
+    }
 }
