@@ -37,13 +37,13 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     @Test
     public final void testFromPathUnknownFails2() {
         this.applyFails(this.createPatch(),
-            JsonNode.object().set(this.property3(), this.value3()));
+            JsonNode.object().set(PROPERTY3, VALUE3));
     }
 
     @Test
     public final void testTargetPathUnknownFails() {
         this.applyFails(this.createPatch("/a1", "/b2/c3"),
-            JsonNode.object().set(this.property3(), this.value3()));
+            JsonNode.object().set(PROPERTY3, VALUE3));
     }
 
     @Test
@@ -80,7 +80,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
                 "  \"from\": \"/123\",\n" +
                 "  \"path\": \"/456\"\n" +
                 "}]",
-            this.createPatch(this.pointer("/123"), this.pointer("/456")));
+            this.createPatch(pointer("/123"), pointer("/456")));
     }
 
     @Test
@@ -96,7 +96,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
 
     @Test
     public final void testJsonNodeMarshallPathNameTypeNotRequired() {
-        this.marshallAndCheck2(this.createPatch(this.pointer("/123"), this.pointer("/456")),
+        this.marshallAndCheck2(this.createPatch(pointer("/123"), pointer("/456")),
             "[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"from\": \"/123\",\n" +
@@ -107,8 +107,8 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     @Test
     public final void testJsonNodeMarshallRoundtrip() {
         this.marshallWithTypeRoundTripTwiceAndCheck(this.createPatch()
-            .move(this.path2(), this.path3())
-            .move(this.path3(), this.path1()));
+            .move(PATH2, PATH3)
+            .move(PATH3, PATH1));
     }
 
     // fromJsonPatch/toJsonPatch..........................................................................................
@@ -135,7 +135,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
 
     @Test
     public final void testEqualsDifferentFrom() {
-        this.checkNotEquals(this.createPatch(this.path3(), this.path1()));
+        this.checkNotEquals(this.createPatch(PATH3, PATH1));
     }
 
     @Test
@@ -146,12 +146,12 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     abstract String operation();
 
     @Override final P createPatch(final NodePointer<JsonNode, JsonPropertyName> path) {
-        return this.createPatch(this.path2(), path);
+        return this.createPatch(PATH2, path);
     }
 
     final P createPatch(final String from,
                         final String path) {
-        return this.createPatch(this.pointer(from), this.pointer(path));
+        return this.createPatch(pointer(from), pointer(path));
     }
 
     abstract P createPatch(final NodePointer<JsonNode, JsonPropertyName> from,

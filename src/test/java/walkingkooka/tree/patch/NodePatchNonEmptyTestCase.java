@@ -56,7 +56,7 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
 
     @Override //
     final P createPatch() {
-        return this.createPatch(this.path1());
+        return this.createPatch(PATH1);
     }
 
     abstract P createPatch(final NodePointer<JsonNode, JsonPropertyName> path);
@@ -184,14 +184,14 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
     @Test
     public final void testEqualsDifferentPath() {
         this.checkNotEquals(
-            this.createPatch(this.path3())
+            this.createPatch(PATH3)
         );
     }
 
     @Test
     public final void testEqualsWithNext() {
-        final NodePointer<JsonNode, JsonPropertyName> path3 = this.path3();
-        final JsonNode value2 = this.value2();
+        final NodePointer<JsonNode, JsonPropertyName> path3 = PATH3;
+        final JsonNode value2 = VALUE2;
 
         this.checkEquals(
             this.createPatch()
@@ -209,18 +209,18 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
 
     @Test
     public final void testEqualsWithDifferentNext() {
-        final NodePointer<JsonNode, JsonPropertyName> path3 = this.path3();
+        final NodePointer<JsonNode, JsonPropertyName> path3 = PATH3;
 
         this.checkNotEquals(
             this.createPatch()
                 .add(
                     path3,
-                    this.value2()
+                    VALUE2
                 ),
             this.createPatch()
                 .add(
                     path3,
-                    this.value3()
+                    VALUE3
                 )
         );
     }

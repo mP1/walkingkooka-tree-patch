@@ -29,44 +29,39 @@ public abstract class NodePatchTestCase2<P> extends NodePatchTestCase<P> {
         super();
     }
 
-    final NodePointer<JsonNode, JsonPropertyName> path1() {
-        return NodePointer.named(this.property1(), JsonNode.class);
-    }
+    final static JsonPropertyName PROPERTY1 = JsonPropertyName.with("a1");
 
-    final JsonPropertyName property1() {
-        return JsonPropertyName.with("a1");
-    }
+    final static JsonNode VALUE1 = JsonNode.string("value1");
 
-    final JsonNode value1() {
-        return JsonNode.string("value1");
-    }
+    final static NodePointer<JsonNode, JsonPropertyName> PATH1 = NodePointer.named(
+        PROPERTY1,
+        JsonNode.class
+    );
 
-    final NodePointer<JsonNode, JsonPropertyName> path2() {
-        return NodePointer.named(this.property2(), JsonNode.class);
-    }
+    final static JsonPropertyName PROPERTY2 = JsonPropertyName.with("b2");
 
-    final JsonPropertyName property2() {
-        return JsonPropertyName.with("b2");
-    }
+    final static JsonNode VALUE2 = JsonNode.string("value2");
 
-    final JsonNode value2() {
-        return JsonNode.string("value2");
-    }
+    final static NodePointer<JsonNode, JsonPropertyName> PATH2 = NodePointer.named(
+        PROPERTY2,
+        JsonNode.class
+    );
 
-    final NodePointer<JsonNode, JsonPropertyName> path3() {
-        return NodePointer.named(this.property3(), JsonNode.class);
-    }
+    final static JsonPropertyName PROPERTY3 = JsonPropertyName.with("c3");
 
-    final JsonPropertyName property3() {
-        return JsonPropertyName.with("c3");
-    }
+    final static JsonNode VALUE3 = JsonNode.string("value3");
 
-    final JsonNode value3() {
-        return JsonNode.string("value3");
-    }
+    final static NodePointer<JsonNode, JsonPropertyName> PATH3 = NodePointer.named(
+        PROPERTY3,
+        JsonNode.class
+    );
 
-    final NodePointer<JsonNode, JsonPropertyName> pointer(final String path) {
-        return NodePointer.parse(path, JsonPropertyName::with, JsonNode.class);
+    final static NodePointer<JsonNode, JsonPropertyName> pointer(final String path) {
+        return NodePointer.parse(
+            path,
+            JsonPropertyName::with,
+            JsonNode.class
+        );
     }
 
     final void applyAndCheck(final NodePatch<JsonNode, JsonPropertyName> patch,
@@ -92,6 +87,9 @@ public abstract class NodePatchTestCase2<P> extends NodePatchTestCase<P> {
 
     final ApplyNodePatchException applyFails(final NodePatch<JsonNode, JsonPropertyName> patch,
                                              final JsonNode before) {
-        return assertThrows(ApplyNodePatchException.class, () -> patch.apply(before));
+        return assertThrows(
+            ApplyNodePatchException.class,
+            () -> patch.apply(before)
+        );
     }
 }

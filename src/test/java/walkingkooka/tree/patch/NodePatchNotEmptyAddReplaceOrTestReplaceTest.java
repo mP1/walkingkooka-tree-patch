@@ -30,7 +30,7 @@ public final class NodePatchNotEmptyAddReplaceOrTestReplaceTest extends NodePatc
         this.applyFails(
             this.createPatch(
                 "/1/1/1",
-                this.value1()
+                VALUE1
             ),
             JsonNode.object()
         );
@@ -68,8 +68,8 @@ public final class NodePatchNotEmptyAddReplaceOrTestReplaceTest extends NodePatc
             this.createPatch()
                 .append0(
                     this.createPatch(
-                        this.property2(),
-                        this.value2()
+                        PROPERTY2,
+                        VALUE2
                     )
                 ),
             "{\"a1\": \"old-a1\", \"b2\": \"old-b2\"}",
@@ -124,7 +124,7 @@ public final class NodePatchNotEmptyAddReplaceOrTestReplaceTest extends NodePatc
     private NodePatchNotEmptyAddReplaceOrTestReplace<JsonNode, JsonPropertyName> createPatch(final String path,
                                                                                              final JsonNode value) {
         return NodePatchNotEmptyAddReplaceOrTestReplace.with(
-            this.pointer(path),
+            pointer(path),
             value
         );
     }
