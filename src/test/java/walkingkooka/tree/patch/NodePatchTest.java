@@ -22,9 +22,8 @@ import walkingkooka.Cast;
 import walkingkooka.currency.CurrencyCode;
 import walkingkooka.currency.CurrencyCodeLanguageTagContext;
 import walkingkooka.locale.LocaleLanguageTag;
-import walkingkooka.reflect.JavaVisibility;
 import walkingkooka.reflect.PublicClassTesting;
-import walkingkooka.tree.expression.ExpressionNumberKind;
+import walkingkooka.tree.expression.HasExpressionNumberKindTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 
@@ -36,9 +35,8 @@ import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, JsonPropertyName>> implements PublicClassTesting<NodePatch<JsonNode, JsonPropertyName>> {
-
-    private final static ExpressionNumberKind KIND = ExpressionNumberKind.DEFAULT;
+public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, JsonPropertyName>> implements PublicClassTesting<NodePatch<JsonNode, JsonPropertyName>>,
+    HasExpressionNumberKindTesting {
 
     private final static CurrencyCodeLanguageTagContext CURRENCY_CODE_LANGUAGE_TAG_CONTEXT = new CurrencyCodeLanguageTagContext() {
         @Override
@@ -70,7 +68,7 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
                 null,
                 this.nameFactory(),
                 this.valueFactory(),
-                KIND,
+                EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 CONTEXT
             )
@@ -85,7 +83,7 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
                 JsonNode.object(),
                 null,
                 this.valueFactory(),
-                KIND,
+                EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 CONTEXT
             )
@@ -100,7 +98,7 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
                 JsonNode.object(),
                 this.nameFactory(),
                 null,
-                KIND,
+                EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 CONTEXT
             )
@@ -130,7 +128,7 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
                 JsonNode.object(),
                 this.nameFactory(),
                 this.valueFactory(),
-                KIND,
+                EXPRESSION_NUMBER_KIND,
                 null,
                 CONTEXT
             )
@@ -145,7 +143,7 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
                 JsonNode.object(),
                 this.nameFactory(),
                 this.valueFactory(),
-                KIND,
+                EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 null
             )
