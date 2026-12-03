@@ -18,17 +18,11 @@
 package walkingkooka.tree.patch;
 
 import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 
-public abstract class NodePatchTestCase4<T> extends NodePatchTestCase<T> {
+public abstract class NodePatchTestCase4<T> extends NodePatchTestCase<T> implements PackagePrivateClassTesting<T> {
 
     NodePatchTestCase4() {
         super();
-    }
-
-    // ClassTesting.....................................................................................................
-
-    @Override
-    public final JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
     }
 }
