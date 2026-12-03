@@ -38,6 +38,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, JsonPropertyName>> implements PublicClassTesting<NodePatch<JsonNode, JsonPropertyName>>,
     HasExpressionNumberKindTesting {
 
+    private final static Function<String, JsonPropertyName> NAME_FACTORY = JsonPropertyName::with;
+
+    private final static Function<JsonNode, JsonNode> VALUE_FACTORY = Function.identity();
+
     private final static CurrencyCodeLanguageTagContext CURRENCY_CODE_LANGUAGE_TAG_CONTEXT = new CurrencyCodeLanguageTagContext() {
         @Override
         public Optional<Currency> currencyForCurrencyCode(final CurrencyCode currencyCode) {
@@ -66,8 +70,8 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
             NullPointerException.class,
             () -> NodePatch.fromJsonPatch(
                 null,
-                this.nameFactory(),
-                this.valueFactory(),
+                NAME_FACTORY,
+                VALUE_FACTORY,
                 EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 CONTEXT
@@ -82,7 +86,7 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
             () -> NodePatch.fromJsonPatch(
                 JsonNode.object(),
                 null,
-                this.valueFactory(),
+                VALUE_FACTORY,
                 EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 CONTEXT
@@ -96,7 +100,7 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
             NullPointerException.class,
             () -> NodePatch.fromJsonPatch(
                 JsonNode.object(),
-                this.nameFactory(),
+                NAME_FACTORY,
                 null,
                 EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
@@ -111,8 +115,8 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
             NullPointerException.class,
             () -> NodePatch.fromJsonPatch(
                 JsonNode.object(),
-                this.nameFactory(),
-                this.valueFactory(),
+                NAME_FACTORY,
+                VALUE_FACTORY,
                 null,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 CONTEXT
@@ -126,8 +130,8 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
             NullPointerException.class,
             () -> NodePatch.fromJsonPatch(
                 JsonNode.object(),
-                this.nameFactory(),
-                this.valueFactory(),
+                NAME_FACTORY,
+                VALUE_FACTORY,
                 EXPRESSION_NUMBER_KIND,
                 null,
                 CONTEXT
@@ -141,8 +145,8 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
             NullPointerException.class,
             () -> NodePatch.fromJsonPatch(
                 JsonNode.object(),
-                this.nameFactory(),
-                this.valueFactory(),
+                NAME_FACTORY,
+                VALUE_FACTORY,
                 EXPRESSION_NUMBER_KIND,
                 CURRENCY_CODE_LANGUAGE_TAG_CONTEXT,
                 null
@@ -150,99 +154,109 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
         );
     }
 
-    private Function<String, JsonPropertyName> nameFactory() {
-        return JsonPropertyName::with;
-    }
-
-    private Function<JsonNode, JsonNode> valueFactory() {
-        return Function.identity();
-    }
-
     @Test
     public void testTest() {
         final JsonNode node = JsonNode.parse("{\"a1\": \"value1\"}");
 
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .test(this.pointer("/a1"), this.value1()),
             node,
-            node);
+            node
+        );
     }
 
     @Test
     public void testTestTest() {
         final JsonNode node = JsonNode.parse("{\"a1\": \"value1\", \"b2\": \"value2\"}");
 
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .test(this.pointer("/a1"), this.value1())
                 .test(this.pointer("/b2"), this.value2()),
             node,
-            node);
+            node
+        );
     }
 
     @Test
     public void testTestAdd() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .test(this.pointer("/a1"), this.value1())
                 .add(this.pointer("/b2"), this.value2()),
             "{\"a1\": \"value1\"}",
-            "{\"a1\": \"value1\", \"b2\": \"value2\"}");
+            "{\"a1\": \"value1\", \"b2\": \"value2\"}"
+        );
     }
 
     @Test
     public void testAddAdd() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .add(this.pointer("/a1"), this.value1())
                 .add(this.pointer("/b2"), this.value2()),
             "{\"c3\": \"value3\"}",
-            "{\"a1\": \"value1\", \"b2\": \"value2\", \"c3\": \"value3\"}");
+            "{\"a1\": \"value1\", \"b2\": \"value2\", \"c3\": \"value3\"}"
+        );
     }
 
     @Test
     public void testRemoveAdd() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .remove(this.pointer("/a1"))
                 .add(this.pointer("/b2"), this.value2()),
             "{\"a1\": \"value1\", \"c3\": \"value3\"}",
-            "{\"b2\": \"value2\", \"c3\": \"value3\"}");
+            "{\"b2\": \"value2\", \"c3\": \"value3\"}"
+        );
     }
 
     @Test
     public void testRemoveAddRemove() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .remove(this.pointer("/a1"))
                 .add(this.pointer("/b2"), this.value2())
                 .remove(this.pointer("/c3")),
             "{\"a1\": \"value1\", \"c3\": \"value3\"}",
-            "{\"b2\": \"value2\"}");
+            "{\"b2\": \"value2\"}"
+        );
     }
 
     @Test
     public void testAddAddRemove() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .add(this.pointer("/a1"), this.value1())
                 .add(this.pointer("/b2"), this.value2())
                 .remove(this.pointer("/a1")),
             "{\"c3\": \"value3\"}",
-            "{\"b2\": \"value2\", \"c3\": \"value3\"}");
+            "{\"b2\": \"value2\", \"c3\": \"value3\"}"
+        );
     }
 
     @Test
     public void testCopyTestRemove() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .copy(this.pointer("/a1"), this.pointer("/b2/c3"))
-                .test(this.pointer("/b2/c3"), this.string("COPIED"))
+                .test(this.pointer("/b2/c3"), JsonNode.string("COPIED"))
                 .remove(this.pointer("/a1")),
             "{\"a1\": \"COPIED\", \"b2\": {\"c3\": \"value3\"}}",
-            "{\"b2\": {\"c3\": \"COPIED\"}}");
+            "{\"b2\": {\"c3\": \"COPIED\"}}"
+        );
     }
 
     @Test
     public void testMoveTest() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .move(this.pointer("/a1"), this.pointer("/b2/c3"))
-                .test(this.pointer("/b2/c3"), this.string("MOVED")),
+                .test(this.pointer("/b2/c3"), JsonNode.string("MOVED")),
             "{\"a1\": \"MOVED\", \"b2\": {\"c3\": \"value3\"}}",
-            "{\"b2\": {\"c3\": \"MOVED\"}}");
+            "{\"b2\": {\"c3\": \"MOVED\"}}"
+        );
     }
 
     /**
@@ -268,41 +282,45 @@ public final class NodePatchTest extends NodePatchTestCase2<NodePatch<JsonNode, 
      */
     @Test
     public void testJsonPatchExample() {
-        this.applyAndCheck(NodePatch.empty(JsonNode.class)
-                .replace(this.pointer("/baz"), this.string("boo"))
-                .add(this.pointer("/hello"), JsonNode.array().appendChild(this.string("world")))
+        this.applyAndCheck(
+            NodePatch.empty(JsonNode.class)
+                .replace(this.pointer("/baz"), JsonNode.string("boo"))
+                .add(this.pointer("/hello"), JsonNode.array().appendChild(JsonNode.string("world")))
                 .remove(this.pointer("/foo")),
             "{\"baz\": \"qux\", \"foo\": \"bar\"}",
-            "{\"baz\": \"boo\", \"hello\": [\"world\"]}");
+            "{\"baz\": \"boo\", \"hello\": [\"world\"]}"
+        );
     }
 
     @Test
     public void testToStringAddAdd() {
-        this.toStringAndCheck(NodePatch.empty(JsonNode.class)
+        this.toStringAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .add(this.pointer("/a1"), this.value1())
                 .add(this.pointer("/b2"), this.value2()),
-            "add path=\"/a1\" value=\"value1\", add path=\"/b2\" value=\"value2\"");
+            "add path=\"/a1\" value=\"value1\", add path=\"/b2\" value=\"value2\""
+        );
     }
 
     @Test
     public void testToStringAddReplaceRemove() {
-        this.toStringAndCheck(NodePatch.empty(JsonNode.class)
+        this.toStringAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .add(this.pointer("/a1"), this.value1())
                 .replace(this.pointer("/b2"), this.value2())
                 .remove(this.pointer("/c3")),
-            "add path=\"/a1\" value=\"value1\", replace path=\"/b2\" value=\"value2\", remove path=\"/c3\"");
+            "add path=\"/a1\" value=\"value1\", replace path=\"/b2\" value=\"value2\", remove path=\"/c3\""
+        );
     }
 
     @Test
     public void testToStringCopyMove() {
-        this.toStringAndCheck(NodePatch.empty(JsonNode.class)
+        this.toStringAndCheck(
+            NodePatch.empty(JsonNode.class)
                 .copy(this.pointer("/a1"), this.pointer("/b2"))
                 .move(this.pointer("/c3"), this.pointer("/d4/e5")),
-            "copy from=\"/a1\" path=\"/b2\", move from=\"/c3\" path=\"/d4/e5\"");
-    }
-
-    private JsonNode string(final String string) {
-        return JsonNode.string(string);
+            "copy from=\"/a1\" path=\"/b2\", move from=\"/c3\" path=\"/d4/e5\""
+        );
     }
 
     // Class...........................................................................................................
