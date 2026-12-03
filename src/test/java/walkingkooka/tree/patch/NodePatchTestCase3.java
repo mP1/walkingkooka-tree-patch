@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.Cast;
 import walkingkooka.HashCodeEqualsDefinedTesting2;
 import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
@@ -33,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPropertyName>> extends NodePatchTestCase2<P>
     implements HashCodeEqualsDefinedTesting2<P>,
     JsonNodeMarshallerTesting2<P>,
+    PackagePrivateClassTesting<P>,
     TypeNameTesting<P> {
 
     NodePatchTestCase3() {
@@ -231,13 +233,6 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
 
     private JsonNode value() {
         return JsonNode.nullNode();
-    }
-
-    // ClassTesting.....................................................................................................
-
-    @Override
-    public final JavaVisibility typeVisibility() {
-        return JavaVisibility.PACKAGE_PRIVATE;
     }
 
     // HasJsonNodeTesting...............................................................................................
