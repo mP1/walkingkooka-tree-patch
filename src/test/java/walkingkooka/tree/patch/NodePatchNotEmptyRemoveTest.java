@@ -46,7 +46,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
         this.applyAndCheck(
             this.createPatch(),
             JsonNode.object()
-                .set(this.property1(), this.value1()),
+                .set(PROPERTY1, VALUE1),
             JsonNode.object()
         );
     }
@@ -56,7 +56,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
         this.applyAndCheck(
             this.createPatch()
                 .append0(
-                    this.createPatch(this.property2())
+                    this.createPatch(PROPERTY2)
                 ),
             "{\"a1\":\"value1\", \"b2\": \"value2\", \"c3\": \"value3\"}",
             "{\"c3\": \"value3\"}"
@@ -205,7 +205,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     public void testJsonNodeMarshallRoundtrip() {
         this.marshallWithTypeRoundTripTwiceAndCheck(
             this.createPatch()
-                .remove(this.path2())
+                .remove(PATH2)
         );
     }
 
@@ -213,8 +213,8 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     public void testJsonNodeMarshallRoundtrip2() {
         this.marshallWithTypeRoundTripTwiceAndCheck(
             this.createPatch()
-                .remove(this.path2())
-                .remove(this.path3())
+                .remove(PATH2)
+                .remove(PATH3)
         );
     }
 
@@ -264,7 +264,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     private NodePatchNotEmptyRemove<JsonNode, JsonPropertyName> createPatch(final String path) {
-        return NodePatchNotEmptyRemove.with(this.pointer(path));
+        return NodePatchNotEmptyRemove.with(pointer(path));
     }
 
     @Override

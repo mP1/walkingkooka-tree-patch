@@ -32,7 +32,7 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     public final void testEqualsDifferentValue() {
         this.checkNotEquals(
             this.createPatch(
-                this.path1(),
+                PATH1,
                 JsonNode.string("different")
             )
         );
@@ -94,7 +94,7 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
                 "  \"value-type\": \"json\",\n" +
                 "  \"value\": \"value2\"\n" +
                 "}]",
-            this.createPatch(this.path2(), this.value2()));
+            this.createPatch(PATH2, VALUE2));
     }
 
     @Test
@@ -106,7 +106,7 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
                 "  \"value\": \"value2\",\n" +
                 "  \"value-type\": \"json\"\n" +
                 "}]",
-            this.createPatch(this.path2(), this.value2()));
+            this.createPatch(PATH2, VALUE2));
     }
 
     @Test
@@ -132,8 +132,8 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     public final void testJsonNodeMarshall2() {
         this.marshallAndCheck2(
             this.createPatch(
-                this.path2(),
-                this.value2()
+                PATH2,
+                VALUE2
             ),
             "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/b2\", \"value-type\": \"json\", \"value\": \"value2\"}]"
         );
@@ -144,8 +144,8 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
         this.marshallWithTypeRoundTripTwiceAndCheck(
             this.createPatch()
                 .add(
-                    this.path2(),
-                    this.value2()
+                    PATH2,
+                    VALUE2
                 )
         );
     }
@@ -155,11 +155,11 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
         this.marshallWithTypeRoundTripTwiceAndCheck(
             this.createPatch()
                 .add(
-                    this.path2(),
-                    this.value2()
+                    PATH2,
+                    VALUE2
                 ).add(
-                    this.path3(),
-                    this.value3()
+                    PATH3,
+                    VALUE3
                 )
         );
     }
@@ -186,7 +186,7 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     final P createPatch(final NodePointer<JsonNode, JsonPropertyName> path) {
         return this.createPatch(
             path,
-            this.value1()
+            VALUE1
         );
     }
 

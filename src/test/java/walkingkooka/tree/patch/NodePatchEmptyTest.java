@@ -47,8 +47,8 @@ public final class NodePatchEmptyTest extends NodePatchTestCase3<NodePatchEmpty<
     @Test
     public void testApply() {
         final JsonNode node = JsonNode.object()
-            .set(this.property1(), JsonNode.object()
-                .set(this.property2(), this.value2()));
+            .set(PROPERTY1, JsonNode.object()
+                .set(PROPERTY2, VALUE2));
         this.applyAndCheck(
             this.createPatch(),
             node,

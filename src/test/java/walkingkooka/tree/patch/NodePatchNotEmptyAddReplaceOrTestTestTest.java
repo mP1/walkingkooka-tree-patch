@@ -41,7 +41,7 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
             JsonNode.object()
                 .set(
                     JsonPropertyName.with("A"),
-                    this.value1()
+                    VALUE1
                 )
         );
     }
@@ -52,7 +52,7 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
             this.createPatch(),
             JsonNode.object()
                 .set(
-                    this.property1(),
+                    PROPERTY1,
                     JsonNode.string("wrong-different-value")
                 )
         );
@@ -61,7 +61,7 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
     @Test
     public void testPathAndValueObject() {
         final JsonNode object = JsonNode.object()
-            .set(this.property1(), this.value1());
+            .set(PROPERTY1, VALUE1);
 
         this.applyAndCheck(
             this.createPatch(),
@@ -111,7 +111,7 @@ public final class NodePatchNotEmptyAddReplaceOrTestTestTest extends NodePatchNo
                     JsonPropertyName::with,
                     JsonNode.class
                 ),
-                this.value1()
+                VALUE1
             ),
             JsonNode.object()
         );
