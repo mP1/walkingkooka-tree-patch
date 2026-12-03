@@ -27,60 +27,82 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
 
     @Test
     public void testPathUnknownFails() {
-        this.applyFails(this.createPatch("/a1/b2/c3"),
-            JsonNode.object());
+        this.applyFails(
+            this.createPatch("/a1/b2/c3"),
+            JsonNode.object()
+        );
     }
 
     @Test
     public void testPathUnknownFails2() {
-        this.applyFails(this.createPatch("/a1/b2/c3"),
-            "{\"a1\": {}}");
+        this.applyFails(
+            this.createPatch("/a1/b2/c3"),
+            "{\"a1\": {}}"
+        );
     }
 
     @Test
     public void testRemoveChild() {
-        this.applyAndCheck(this.createPatch(),
+        this.applyAndCheck(
+            this.createPatch(),
             JsonNode.object()
                 .set(this.property1(), this.value1()),
-            JsonNode.object());
+            JsonNode.object()
+        );
     }
 
     @Test
     public void testRemoveTwoChildren() {
-        this.applyAndCheck(this.createPatch().append0(this.createPatch(this.property2())),
+        this.applyAndCheck(
+            this.createPatch()
+                .append0(
+                    this.createPatch(this.property2())
+                ),
             "{\"a1\":\"value1\", \"b2\": \"value2\", \"c3\": \"value3\"}",
-            "{\"c3\": \"value3\"}");
+            "{\"c3\": \"value3\"}"
+        );
     }
 
     @Test
     public void testRemoveGrandChild() {
-        this.applyAndCheck(this.createPatch("/a1/b2"),
+        this.applyAndCheck(
+            this.createPatch("/a1/b2"),
             "{\"a1\": {\"b2\": \"value2\"}}",
-            "{\"a1\": {}}");
+            "{\"a1\": {}}"
+        );
     }
 
     @Test
     public void testRemoveGreatGrandChild() {
-        this.applyAndCheck(this.createPatch("/a1/b2/c3"),
+        this.applyAndCheck(
+            this.createPatch("/a1/b2/c3"),
             "{\"a1\": {\"b2\": {\"c3\": \"value3\"}}}",
-            "{\"a1\": { \"b2\": {}}}");
+            "{\"a1\": { \"b2\": {}}}"
+        );
     }
 
     @Test
     public void testRemoveMultiStep() {
-        this.applyAndCheck(this.createPatch("/a1/b2").append0(this.createPatch("/a1")),
+        this.applyAndCheck(
+            this.createPatch("/a1/b2")
+                .append0(
+                    this.createPatch("/a1")
+                ),
             "{\"a1\": {\"b2\": \"value2\"}, \"c3\": \"value3\"}",
-            "{\"c3\": \"value3\"}");
+            "{\"c3\": \"value3\"}"
+        );
     }
 
     @Test
     public void testJsonNodeUnmarshallRequiredPathNameTypeMissingFails() {
-        this.unmarshallAndCheck("[{\n" +
+        this.unmarshallAndCheck(
+            "[{\n" +
                 "  \"op\": \"remove\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
                 "  \"path\": \"/a1\"\n" +
                 "}]",
-            this.createPatch());
+            this.createPatch()
+        );
     }
 
     // HasJsonNode..................................................................................................
@@ -95,33 +117,50 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
 
     @Test
     public void testJsonNodeUnmarshallValueTypePropertyFails() {
-        this.unmarshallFails("[{\n" +
-            "  \"op\": \"remove\",\n" +
-            "  \"value-type\": \"json-property-name\"\n" +
-            "}]");
+        this.unmarshallFails(
+            "[{\n" +
+                "  \"op\": \"remove\",\n" +
+                "  \"value-type\": \"json-property-name\"\n" +
+                "}]"
+        );
     }
 
     @Test
     public void testJsonNodeUnmarshallValuePropertyFails() {
-        this.unmarshallFails("[{\n" +
-            "  \"op\": \"remove\",\n" +
-            "  \"value\": true\n" +
-            "}]");
+        this.unmarshallFails(
+            "[{\n" +
+                "  \"op\": \"remove\",\n" +
+                "  \"value\": true\n" +
+                "}]"
+        );
     }
 
     @Test
     public void testJsonNodeUnmarshallPathNameTypeMissing() {
-        this.unmarshallAndCheck("[{\n" +
+        this.unmarshallAndCheck(
+            "[{\n" +
                 "  \"op\": \"remove\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
                 "  \"path\": \"/123\"\n" +
                 "}]",
-            this.createPatch(NodePointer.indexed(123, JsonNode.class)));
+            this.createPatch(
+                NodePointer.indexed(
+                    123,
+                    JsonNode.class
+                )
+            )
+        );
     }
 
     @Test
     public void testJsonNodeMarshallPathNameTypeNotRequired() {
-        this.marshallAndCheck(this.createPatch(NodePointer.indexed(123, JsonNode.class)),
+        this.marshallAndCheck(
+            this.createPatch(
+                NodePointer.indexed(
+                    123,
+                    JsonNode.class
+                )
+            ),
             "[{\n" +
                 "  \"op\": \"remove\",\n" +
                 "  \"path\": \"/123\"\n" +
@@ -130,60 +169,77 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
 
     @Test
     public void testJsonNodeMarshallPathNameTypeRequired() {
-        this.marshallAndCheck(this.createPatch(NodePointer.named(JsonPropertyName.with("abc"), JsonNode.class)),
+        this.marshallAndCheck(
+            this.createPatch(
+                NodePointer.named(
+                    JsonPropertyName.with("abc"),
+                    JsonNode.class
+                )
+            ),
             "[{\n" +
                 "  \"op\": \"remove\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
                 "  \"path\": \"/abc\"\n" +
-                "}]");
+                "}]"
+        );
     }
 
     @Test
     public void testJsonNodeMarshallPathNameTypeRequired2() {
-        this.marshallAndCheck(this.createPatch(NodePointer.named(JsonPropertyName.with("abc"), JsonNode.class)),
+        this.marshallAndCheck(
+            this.createPatch(
+                NodePointer.named(
+                    JsonPropertyName.with("abc"),
+                    JsonNode.class
+                )
+            ),
             "[{\n" +
                 "  \"op\": \"remove\",\n" +
                 "  \"path\": \"/abc\",\n" +
                 "  \"path-name-type\": \"json-property-name\"\n" +
-                "}]");
+                "}]"
+        );
     }
 
     @Test
     public void testJsonNodeMarshallRoundtrip() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(this.createPatch()
-            .remove(this.path2()));
+        this.marshallWithTypeRoundTripTwiceAndCheck(
+            this.createPatch()
+                .remove(this.path2())
+        );
     }
 
     @Test
     public void testJsonNodeMarshallRoundtrip2() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(this.createPatch()
-            .remove(this.path2())
-            .remove(this.path3()));
+        this.marshallWithTypeRoundTripTwiceAndCheck(
+            this.createPatch()
+                .remove(this.path2())
+                .remove(this.path3())
+        );
     }
 
-    // fromJsonPatch/toJsonPatch..........................................................................................
+    // fromJsonPatch/toJsonPatch........................................................................................
 
     @Test
-    public final void testFromJsonPatch() {
-        this.fromJsonPatchAndCheck2("[{\n" +
-                "  \"op\": \"$OP\",\n" +
-                "  \"path\": \"/a1\"\n" +
-                "}]",
-            this.createPatch());
-    }
-
-    @Test
-    public final void testToJsonPatch() {
-        this.toJsonPatchAndCheck2(this.createPatch(),
+    public void testFromJsonPatch() {
+        this.fromJsonPatchAndCheck2(
             "[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"path\": \"/a1\"\n" +
-                "}]");
+                "}]",
+            this.createPatch()
+        );
     }
 
     @Test
-    public final void testToJsonPatchFromJsonPatch() {
-
+    public void testToJsonPatch() {
+        this.toJsonPatchAndCheck2(
+            this.createPatch(),
+            "[{\n" +
+                "  \"op\": \"$OP\",\n" +
+                "  \"path\": \"/a1\"\n" +
+                "}]"
+        );
     }
 
     // toString.....................................................................................................
@@ -199,7 +255,12 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     private NodePatchNotEmptyRemove<JsonNode, JsonPropertyName> createPatch(final JsonPropertyName property) {
-        return NodePatchNotEmptyRemove.with(NodePointer.named(property, JsonNode.class));
+        return NodePatchNotEmptyRemove.with(
+            NodePointer.named(
+                property,
+                JsonNode.class
+            )
+        );
     }
 
     private NodePatchNotEmptyRemove<JsonNode, JsonPropertyName> createPatch(final String path) {
@@ -211,14 +272,12 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
         return "remove";
     }
 
-    // ClassTesting2............................................................................
+    // class............................................................................................................
 
     @Override
     public Class<NodePatchNotEmptyRemove<JsonNode, JsonPropertyName>> type() {
         return Cast.to(NodePatchNotEmptyRemove.class);
     }
-
-    // TypeNameTesting..................................................................................................
 
     @Override
     public final String typeNameSuffix() {
