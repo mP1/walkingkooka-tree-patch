@@ -24,6 +24,7 @@ import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.reflect.TypeNameTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.pointer.NodePointer;
@@ -32,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPropertyName>> extends NodePatchTestCase2<P>
     implements HashCodeEqualsDefinedTesting2<P>,
-    JsonNodeMarshallerUnmarshallerTesting<P>,
+    JsonNodeMarshallerUnmarshallerTesting<P, JsonNodeMarshallUnmarshallContext>,
     PackagePrivateClassTesting<P>,
     TypeNameTesting<P> {
 
@@ -251,6 +252,11 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
     @Override
     public final P createJsonNodeMarshallingValue() {
         return this.createPatch();
+    }
+
+    @Override
+    public final JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // class............................................................................................................
