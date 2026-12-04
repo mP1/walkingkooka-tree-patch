@@ -255,6 +255,11 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
     }
 
     @Override
+    public final Class<P> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public final JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
