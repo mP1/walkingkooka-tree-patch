@@ -202,16 +202,16 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeMarshallRoundtrip() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshall() {
+        this.marshallWithTypeUnmarshallTwiceAndCheck(
             this.createPatch()
                 .remove(PATH2)
         );
     }
 
     @Test
-    public void testJsonNodeMarshallRoundtrip2() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(
+    public void testMarshallUnmarshall2() {
+        this.marshallWithTypeUnmarshallTwiceAndCheck(
             this.createPatch()
                 .remove(PATH2)
                 .remove(PATH3)
