@@ -105,8 +105,8 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     }
 
     @Test
-    public final void testJsonNodeMarshallRoundtrip() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(this.createPatch()
+    public final void testMarshallUnmarshall() {
+        this.marshallWithTypeUnmarshallTwiceAndCheck(this.createPatch()
             .move(PATH2, PATH3)
             .move(PATH3, PATH1));
     }

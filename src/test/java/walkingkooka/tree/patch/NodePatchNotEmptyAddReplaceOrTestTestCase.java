@@ -140,8 +140,8 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     }
 
     @Test
-    public final void testJsonNodeMarshallRoundtrip() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(
+    public final void testMarshallUnmarshall() {
+        this.marshallWithTypeUnmarshallTwiceAndCheck(
             this.createPatch()
                 .add(
                     PATH2,
@@ -151,8 +151,8 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     }
 
     @Test
-    public final void testJsonNodeMarshallRoundtrip2() {
-        this.marshallWithTypeRoundTripTwiceAndCheck(
+    public final void testMarshallUnmarshall2() {
+        this.marshallWithTypeUnmarshallTwiceAndCheck(
             this.createPatch()
                 .add(
                     PATH2,
