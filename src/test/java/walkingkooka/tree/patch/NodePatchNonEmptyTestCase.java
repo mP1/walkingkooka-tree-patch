@@ -82,10 +82,10 @@ public abstract class NodePatchNonEmptyTestCase<P extends NodePatchNonEmpty<Json
     }
 
     final void marshallAndCheck2(final NodePatch<JsonNode, JsonPropertyName> patch,
-                                 final String json) {
+                                 final String expected) {
         this.marshallAndCheck(
-            patch,
-            json.replace(
+            (P) patch,
+            expected.replace(
                 "$OP",
                 this.operation()
             )
