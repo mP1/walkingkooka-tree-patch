@@ -233,11 +233,12 @@ public abstract class NodePatch<N extends Node<N, NAME, ?, ?>, NAME extends Name
      * }
      * </pre>
      */
-    static NodePatch<?, ?> unmarshall(final JsonNode node,
+    static NodePatch<?, ?> unmarshall(final JsonNode jsonNode,
                                       final JsonNodeUnmarshallContext context) {
-        checkNode(node);
+        Objects.requireNonNull(jsonNode, "jsonNode");
+        Objects.requireNonNull(context, "context");
 
-        return unmarshall0(node,
+        return unmarshall0(jsonNode,
             NodePatchFromJsonFormat.unmarshallContext(),
             context);
     }
