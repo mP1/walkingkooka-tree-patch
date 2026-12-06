@@ -32,6 +32,7 @@ import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContexts;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContexts;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallException;
@@ -46,7 +47,8 @@ import java.util.function.Function;
  * A {@link NodePatch} supports operations for a {@link Node} that match the functionality of json-patch with json.<br>
  * <A href="http://jsonpatch.com">jsonpatch.com</A>
  */
-public abstract class NodePatch<N extends Node<N, NAME, ?, ?>, NAME extends Name> implements Function<N, N> {
+public abstract class NodePatch<N extends Node<N, NAME, ?, ?>, NAME extends Name> implements Function<N, N>,
+    JsonNodeMarshallable<JsonNodeMarshallContext> {
 
     /**
      * Returns an empty patch.
@@ -343,9 +345,13 @@ public abstract class NodePatch<N extends Node<N, NAME, ?, ?>, NAME extends Name
             NodePatchNotEmptyAddReplaceOrTestTest.class);
     }
 
-    private JsonArray marshall(final JsonNodeMarshallContext context) {
-        return this.marshall0(NodePatchToJsonFormat.JSON_NODE_CONTEXT,
-            context);
+    @Override
+    public final JsonArray marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+        return this.marshall0(
+            NodePatchToJsonFormat.JSON_NODE_CONTEXT,
+            context
+        );
     }
 
     abstract JsonArray marshall0(final NodePatchToJsonFormat format, final JsonNodeMarshallContext context);
