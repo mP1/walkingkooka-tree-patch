@@ -22,7 +22,6 @@ import walkingkooka.Cast;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.JsonPropertyName;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class NodePatchEmptyTest extends NodePatchTestCase3<NodePatchEmpty<JsonNode, JsonPropertyName>> {

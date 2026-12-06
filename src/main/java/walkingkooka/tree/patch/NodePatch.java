@@ -19,9 +19,7 @@ package walkingkooka.tree.patch;
 
 import walkingkooka.Cast;
 import walkingkooka.NeverError;
-import walkingkooka.currency.CanCurrencyForCurrencyCode;
 import walkingkooka.currency.CurrencyCodeLanguageTagContext;
-import walkingkooka.locale.CanLocaleForLanguageTag;
 import walkingkooka.naming.Name;
 import walkingkooka.tree.Node;
 import walkingkooka.tree.expression.ExpressionNumberKind;
