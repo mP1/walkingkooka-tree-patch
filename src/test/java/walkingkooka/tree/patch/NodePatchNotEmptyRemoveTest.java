@@ -94,7 +94,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeUnmarshallRequiredPathNameTypeMissingFails() {
+    public void testUnmarshallRequiredPathNameTypeMissingFails() {
         this.unmarshallAndCheck(
             "[{\n" +
                 "  \"op\": \"remove\",\n" +
@@ -108,7 +108,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     // HasJsonNode..................................................................................................
 
     @Test
-    public void testJsonNodeUnmarshallFromPropertyFails() {
+    public void testUnmarshallFromPropertyFails() {
         this.unmarshallFails("[{\n" +
             "  \"op\": \"remove\",\n" +
             "  \"from\": \"/123\"\n" +
@@ -116,7 +116,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeUnmarshallValueTypePropertyFails() {
+    public void testUnmarshallValueTypePropertyFails() {
         this.unmarshallFails(
             "[{\n" +
                 "  \"op\": \"remove\",\n" +
@@ -126,7 +126,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeUnmarshallValuePropertyFails() {
+    public void testUnmarshallValuePropertyFails() {
         this.unmarshallFails(
             "[{\n" +
                 "  \"op\": \"remove\",\n" +
@@ -136,7 +136,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeUnmarshallPathNameTypeMissing() {
+    public void testUnmarshallPathNameTypeMissing() {
         this.unmarshallAndCheck(
             "[{\n" +
                 "  \"op\": \"remove\",\n" +
@@ -153,7 +153,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeMarshallPathNameTypeNotRequired() {
+    public void testMarshallPathNameTypeNotRequired() {
         this.marshallAndCheck(
             this.createPatch(
                 NodePointer.indexed(
@@ -168,7 +168,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeMarshallPathNameTypeRequired() {
+    public void testMarshallPathNameTypeRequired() {
         this.marshallAndCheck(
             this.createPatch(
                 NodePointer.named(
@@ -185,7 +185,7 @@ public final class NodePatchNotEmptyRemoveTest extends NodePatchNonEmptyTestCase
     }
 
     @Test
-    public void testJsonNodeMarshallPathNameTypeRequired2() {
+    public void testMarshallPathNameTypeRequired2() {
         this.marshallAndCheck(
             this.createPatch(
                 NodePointer.named(
