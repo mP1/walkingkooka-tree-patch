@@ -184,7 +184,7 @@ public abstract class NodePatch<N extends Node<N, NAME, ?, ?>, NAME extends Name
                                                                                                       final ExpressionNumberKind kind,
                                                                                                       final CurrencyCodeLanguageTagContext currencyCodeLanguageTagContext,
                                                                                                       final MathContext mathContext) {
-        checkNode(node);
+        Objects.requireNonNull(node, "node");
         Objects.requireNonNull(nameFactory, "nameFactory");
         Objects.requireNonNull(valueFactory, "valueFactory");
 
@@ -241,10 +241,6 @@ public abstract class NodePatch<N extends Node<N, NAME, ?, ?>, NAME extends Name
         return unmarshall0(jsonNode,
             NodePatchFromJsonFormat.unmarshallContext(),
             context);
-    }
-
-    private static void checkNode(final JsonNode node) {
-        Objects.requireNonNull(node, "node");
     }
 
     private static NodePatch<?, ?> unmarshall0(final JsonNode node,
