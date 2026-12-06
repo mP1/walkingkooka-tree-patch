@@ -39,42 +39,42 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     }
 
     @Test
-    public final void testJsonNodeUnmarshallFromPropertyFails() {
+    public final void testUnmarshallFromPropertyFails() {
         this.unmarshallFails2(
             "[{\"op\": \"$OP\", \"from\": \"/A1\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]"
         );
     }
 
     @Test
-    public final void testJsonNodeUnmarshallPathNameTypeMissingFails() {
+    public final void testUnmarshallPathNameTypeMissingFails() {
         this.unmarshallFails2(
             "[{\"op\": \"$OP\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]"
         );
     }
 
     @Test
-    public final void testJsonNodeUnmarshallPathMissingFails() {
+    public final void testUnmarshallPathMissingFails() {
         this.unmarshallFails2(
             "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"value-type\": \"json\", \"value\": \"value1\"}]");
     }
 
     @Test
-    public final void testJsonNodeUnmarshallPathInvalidFails() {
+    public final void testUnmarshallPathInvalidFails() {
         this.unmarshallFails2("[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"!!!\", \"value-type\": \"json\", \"value\": \"value1\"}]");
     }
 
     @Test
-    public final void testJsonNodeUnmarshallValueTypeMissingFails() {
+    public final void testUnmarshallValueTypeMissingFails() {
         this.unmarshallFails2("[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/a1\", \"value\": \"value1\"}]");
     }
 
     @Test
-    public final void testJsonNodeUnmarshallValueMissingFails() {
+    public final void testUnmarshallValueMissingFails() {
         this.unmarshallFails2("[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/a1\", \"value-type\": \"json\"}]");
     }
 
     @Test
-    public final void testJsonNodeUnmarshall() {
+    public final void testUnmarshall() {
         this.unmarshallAndCheck2("[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
@@ -86,7 +86,7 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     }
 
     @Test
-    public final void testJsonNodeUnmarshall2() {
+    public final void testUnmarshall2() {
         this.unmarshallAndCheck2("[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
@@ -98,7 +98,7 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     }
 
     @Test
-    public final void testJsonNodeUnmarshall3() {
+    public final void testUnmarshall3() {
         this.unmarshallAndCheck2("[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
@@ -110,7 +110,7 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     }
 
     @Test
-    public final void testJsonNodeUnmarshallMissingPathNameType() {
+    public final void testUnmarshallMissingPathNameType() {
         this.unmarshallAndCheck2("[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
@@ -122,14 +122,14 @@ public abstract class NodePatchNotEmptyAddReplaceOrTestTestCase<P extends NodePa
     }
 
     @Test
-    public final void testJsonNodeMarshall() {
+    public final void testMarshall() {
         this.marshallAndCheck2(this.createPatch(),
             "[{\"op\": \"$OP\", \"path-name-type\": \"json-property-name\", \"path\": \"/a1\", \"value-type\": \"json\", \"value\": \"value1\"}]"
         );
     }
 
     @Test
-    public final void testJsonNodeMarshall2() {
+    public final void testMarshall2() {
         this.marshallAndCheck2(
             this.createPatch(
                 PATH2,

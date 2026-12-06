@@ -47,7 +47,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     }
 
     @Test
-    public final void testJsonNodeUnmarshallValueTypeFails() {
+    public final void testUnmarshallValueTypeFails() {
         this.unmarshallFails2("[{\n" +
             "  \"op\": \"$OP\",\n" +
             "  \"value-type\": \"json-property-name\"\n" +
@@ -55,7 +55,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     }
 
     @Test
-    public final void testJsonNodeUnmarshallValueFails() {
+    public final void testUnmarshallValueFails() {
         this.unmarshallFails2("[{\n" +
             "  \"op\": \"$OP\",\n" +
             "  \"value\": true\n" +
@@ -63,7 +63,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     }
 
     @Test
-    public final void testJsonNodeUnmarshall() {
+    public final void testUnmarshall() {
         this.unmarshallAndCheck2("[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"path-name-type\": \"json-property-name\",\n" +
@@ -74,7 +74,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     }
 
     @Test
-    public final void testJsonNodeUnmarshallPathNameTypeNotRequired() {
+    public final void testUnmarshallPathNameTypeNotRequired() {
         this.unmarshallAndCheck2("[{\n" +
                 "  \"op\": \"$OP\",\n" +
                 "  \"from\": \"/123\",\n" +
@@ -84,7 +84,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     }
 
     @Test
-    public final void testJsonNodeMarshall() {
+    public final void testMarshall() {
         this.marshallAndCheck2(this.createPatch(),
             "[{\n" +
                 "  \"op\": \"$OP\",\n" +
@@ -95,7 +95,7 @@ public abstract class NodePatchNotEmptyCopyOrMoveTestCase<P extends NodePatchNot
     }
 
     @Test
-    public final void testJsonNodeMarshallPathNameTypeNotRequired() {
+    public final void testMarshallPathNameTypeNotRequired() {
         this.marshallAndCheck2(this.createPatch(pointer("/123"), pointer("/456")),
             "[{\n" +
                 "  \"op\": \"$OP\",\n" +
