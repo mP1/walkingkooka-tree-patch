@@ -245,7 +245,7 @@ public abstract class NodePatchTestCase3<P extends NodePatch<JsonNode, JsonPrope
     }
 
     @Override
-    public P createJsonMarshallable() {
+    public P createJsonNodeMarshallable() {
         return this.createPatch();
     }
 
